@@ -12,11 +12,15 @@
             height: 100%;
             width: 100%;
             overflow: hidden;
-            background: #1F1F20;
+            background: #000000;
         }
         #unity-canvas {
             display: block;
-            background: #1F1F20;
+            background: #000000;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
         }
     </style>
 </head>
@@ -29,11 +33,14 @@
         const canvas = document.querySelector("#unity-canvas");
 
         function resizeCanvas() {
-            canvas.style.width = window.innerWidth + "px";
+            const fixedWidth = Math.min(window.innerWidth, Math.round(window.innerHeight * 1.3333));
+            canvas.style.width = fixedWidth + "px";
             canvas.style.height = window.innerHeight + "px";
-	    canvas.width = window.innerWidth;
+            canvas.width = fixedWidth;
             canvas.height = window.innerHeight;
             canvas.style.position = "fixed";
+            canvas.style.left = "50%";
+            canvas.style.transform = "translateX(-50%)";
 
             // For mobile viewport scaling
             let meta = document.querySelector("meta[name=viewport]");
@@ -108,9 +115,10 @@
                 mergeFiles(dataParts),
                 mergeFiles(wasmParts)
             ]);
-setInterval(() => {
-  resizeCanvas();
-}, 1000);
+
+            setInterval(() => {
+                resizeCanvas();
+            }, 1000);
 
             createUnityInstance(canvas, {
                 arguments: [],
@@ -121,11 +129,10 @@ setInterval(() => {
                 companyName: "RynoGG",
                 productName: "DELTATRAVELER",
                 productVersion: "3.0.12.0111",
-    // optional: set fullscreen scaling mode
-    matchWebGLToCanvasSize: true
+                matchWebGLToCanvasSize: true
             }).then(() => {
                 loadingText.remove();
-resizeCanvas();
+                resizeCanvas();
             });
         })();
     </script>
