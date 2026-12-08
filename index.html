@@ -30,10 +30,14 @@
     
     <script src="Build/DELTAWEBGL.loader.js"></script>
     <script>
+        Object.defineProperty(window, 'innerWidth', {
+            get: () => Math.min(document.documentElement.clientWidth, Math.round(window.innerHeight * 1.3333))
+        });
+
         const canvas = document.querySelector("#unity-canvas");
 
         function resizeCanvas() {
-            const fixedWidth = Math.min(window.innerWidth, Math.round(window.innerHeight * 1.3333));
+            const fixedWidth = window.innerWidth;
             canvas.style.width = fixedWidth + "px";
             canvas.style.height = window.innerHeight + "px";
             canvas.width = fixedWidth;
